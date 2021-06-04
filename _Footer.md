@@ -10,7 +10,7 @@
   1. Based on BERT 
   2. Based on the edit distance algorithm
 
-
+<img width="545" alt="스크린샷 2021-06-03 오후 9 50 23" src="https://user-images.githubusercontent.com/68108633/120794134-c95a1600-c572-11eb-8ac1-1262ac2b5835.png">
 
 ## Introduction
 
