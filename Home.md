@@ -1,1 +1,205 @@
-Welcome to the p4-ocr-hansarang wiki!
+# P stage 4-OCR 한사랑 개발회 Wiki
+
+![ocr 이미지](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\ocr 이미지.png)
+
+이 Wiki는 P stage 4-OCR 수식인식기 프로젝트에 대해서 서술하는 페이지입니다.
+
+[2021-06-17 Wed] Wiki 내용 갱신되었습니다.
+
+[2021-05-27 Thur] Wiki 페이지 개설했습니다.
+
+
+
+## 목차
+
+* [Github Link](#Github-Link)
+* [팀원 소개](#팀원-소개)
+* 팀 활동
+  * Git을 활용한 협업
+  * 논문 조사
+* [프로젝트 개요](#프로젝트-개요)
+* [Data EDA](#Data-EDA)
+* [Data Augmentation](#Data-Augmentation)
+* [Model](#Model)
+  * [SATRN](#SATRN)
+  * [기타 시도](#기타-시도)
+* Demo
+* 추후 과제
+
+
+
+## Github Link 
+
+[p4-ocr-hansarang](https://github.com/bcaitech1/p4-ocr-hansarang)
+
+
+
+## 팀원 소개
+
+* [박재우(JJayy)](https://github.com/JJayy)
+* [송광원(remaindere)]()
+* [신찬엽(chanyub)](https://github.com/chanyub)
+* [조원(jo-member)](https://github.com/jo-member) 
+* [탁금지(Atica57)](https://github.com/Atica57)
+* [허재섭(shjas94)](https://github.com/shjas94)
+
+
+
+## 팀 활동
+
+### Git을 활용한 협업
+
+팀원 대부분 협업의 경험이 전무했기 때문에 Pull Request 혹은 Merge에 대해 능숙하지 않았습니다. 하지만 개발자에게 있어 협업은 매우 중요하다고 생각되어 협업 도구로 널리 알려진 Github의 기능을 최대한 활용하여 협업을 원활하게 진행하고자 했습니다.
+
+#### discussion
+
+discussion 탭에는 각 팀원이 학습을 하면서 서로 공유하면 좋겠다고 판단되는 정보, 코드 등을 작성하여 올렸습니다.
+
+<img src ="C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\dicussion_tap.PNG" width="60%">"
+
+#### issue
+
+issue 탭은 각 팀원이 학습을 진행하면서 발견한 문제점을 작성하여 올렸습니다.
+
+<img src = "C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\issue.PNG" width = "60%" height ="60%">
+
+
+
+### 논문 조사 및 정리
+
+text detection 및 text recognition에 관한 배경지식을 얻기위해 여러 논문을 읽고 서로 리뷰하는 시간을 가졌습니다. 리뷰한 논문의 요약본 리스트는 아래와 같습니다.
+
+> * [CSTR.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/0dce4916-8fbf-4c76-a1e3-b330d2d8230b/CSTR.pdf)
+> * [Misspelling Correction with Pre-trained Contextual Language Model.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e70fb1f5-c8c9-4cdc-8b2d-07f3ab639416/Misspelling_Correction_with_Pre-trained_Contextual_Language_Model.pdf) 
+> * [CRNN.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/0ebc21c9-cc16-4fb2-a4a6-a256cf61218d/CRNN__.pdf) 
+> * [An_Attentional_Scene_Text_Recognizer_with_Flexible_Rectification.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/377feffb-ca5a-413f-bd27-aa0629871f6e/An_Attentional_Scene_Text_Recognizer_with_Flexible_Rectification.pdf) 
+> * [CBAM.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/80181adb-9d3a-45a8-a2e1-e22419a41d9e/CBAM.pdf) [Towards End-to-end Text Spotting with Convolutional Recurrent Neural Networks.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/38b4849c-f744-425c-8d96-5954e2b3371b/Towards_End-to-end_Text_Spotting_with_Convolutional_Recurrent_Neural_Networks.pdf) 
+> * [TextBoxes_A Fast Text Detector with a Single Deep Neural Network.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/916e1cb1-8542-4036-8535-f3c821b41ce0/TextBoxes_A_Fast_Text_Detector_with_a_Single_Deep_Neural_Network.pdf)
+
+
+
+## Data EDA
+
+[EDA file은 여기에서 보실 수 있습니다.](https://github.com/bcaitech1/p4-ocr-hansarang/tree/main/EDA)
+
+### token 분포
+
+아래의 그림과 같이 
+
+![](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\token개수부족.png)
+
+### 발견한 문제
+
+#### 세로로 된 수식이미지
+
+일부 이미지의 경우 세로형태의 수식 이미지가 있음을 발견할 수 있었고 실제 학습할 때 세로 이미지를 잘 인식하지 못하는 결과를 얻었습니다.
+
+
+
+#### 수식 이외에 발견되는 요소
+
+일부 이미지의 경우 수식이 아닌 선이 그어져 있거나 형광펜 표시가 새겨지 있거나 특정 위치에 원형 표시를 하는 등 학습과정에서 노이즈(noise)로 작용할 수 있는 요소들을 발견하였습니다.
+
+
+
+### EDA 결론
+
+EDA를 통해 얻은 결론을 정리하면 아래와 같습니다.
+
+* 세로로 된 이미지를 인식할 수 있는 방법을 고안해야 함
+* 
+
+
+
+
+
+## Data Augmentation
+
+### Resize
+
+EDA를 통해 Aspect Ratio가 평균적으로 4.0에 가깝다는 것을 확인하여 기존 input 이미지의 사이즈 128 X 128에서 100 X 400으로 이미지 크기를 재설정(Resize)하여 dataset을 구성하였습니다.
+
+### Rotate
+
+EDA에서 언급한 바와 같이 세로로 된 이미지의 인식률을 높이기 위해서는 이미지를 90도 반시계(혹은 시계) 방향으로 회전시킬 필요가 있었습니다. 저희는 opencv 라이브러리가 제공하는 rotation 함수를 이용해 이미지를 불러와 세로로 긴 이미지를 50% 확률로 시계방향 회전, 50% 확률로 반시계방향으로 회전하도록 dataset을 구성하였습니다.
+
+아래는 rotation를 적용하는 코드의 예시입니다.
+
+```python
+def rotate_img(self, img):
+    '''
+    input : PIL image
+    output : rotated image
+    '''
+    img = np.array(img)
+    prob = np.random.rand(1)
+    if prob < 0.5:
+        img_rotated = cv2.rotate(img, cv2.ROTATE_90_CLOCKWISE)
+    else:
+        img_rotated = cv2.rotate(img, cv2.ROTATE_90_COUNTERCLOCKWISE)
+    return Image.fromarray(img_rotated)
+```
+
+
+
+### binarization
+
+이진화(binarization)은 이미지의 모든 픽셀을 오로지 흑과 백으로만 표현하는 것을 말합니다. 이진화를 할 때는 gray scale을 적용한 뒤 이진화를 진행합니다.
+
+이진화를 적용할 경우 이미지의 노이즈(noise)를 제거하여 학습의 효과를 더 높일 수 있습니다.
+
+### Normalization
+
+딥러닝 학습 과정에서 발생할 수 있는 Overfitting 문제를 보완하기 위해 이미지의 각 픽셀 값을 0~1 사이의 값으로 정규화(normalization)시켰습니다.
+
+
+
+## Model
+
+### SATRN
+
+[SATRN](https://arxiv.org/abs/1910.04396)은 self-attention mechanism을 활용하여 이미지 상의 텍스트에 있는 글자의 two dimensional spatial dependency를 파악해 학습합니다. 결과적으로 임의적으로 배치된 텍스트를 기존 모델보다 잘 인식하고 irregular text 벤치마크에서 기존의 STR 알고리즘들 보다 평균적으로 5.7pp만큼 앞선다고 알려져있습니다.
+
+<img src = "C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\satrn_overview.png" width="65%" height="65%">
+
+<center>그림 1. SATRN 구조 개요</center>
+
+저희는 수식 이미지에서 임의로 배치되어 있는 텍스트가 학습에서 큰 비중을 차지할 것이라 예상했습니다. 그래서 SATRN을 기본 model로 정하면서 구조 변경, optimizer 변경 등 다양한 실험을 진행했습니다.
+
+
+
+#### mini SATRN
+
+
+
+### Optimizer & Scheduler
+
+
+
+
+
+### 기타 시도
+
+#### beam search
+
+
+
+#### Ensemble
+
+
+
+#### Robust Scanner
+
+
+
+### Demo
+
+간단한 demo를 개발함으로써 저희의 수식인식기 프로젝트가 실제 서비스로 구현될 가능성을 가짐을 보이고자 했습니다. 개발은 steamlit 오픈 소스 프레임워크를 이용하여 웹 프로그래밍을 진행했습니다. 실제 [demo 사이트 링크](http://35.74.99.158:8501/)를 통해 이미지를 업로드 하거나 마우스로 수식을 써서 결과를 확인할 수 있습니다. 
+
+아래의 사진은 링크를 클릭하면 나오는 첫 화면입니다.
+
+<img src = "C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\데모 화면.PNG" width="70%"> 
+
+아래의 사진과 같이 하나의 수식 이미지를 업로드한 뒤 도출된 결과를 확인하여 정상적으로 작동함을 확인할 수 있습니다.
+
+<img src = "C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\데모 결과 사진.PNG">
