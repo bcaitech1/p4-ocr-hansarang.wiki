@@ -1,6 +1,6 @@
 # P stage 4-OCR 한사랑 개발회 Wiki
 
-<img src = "https://user-images.githubusercontent.com/43458619/122492971-c7d42780-d021-11eb-9692-08b6b85a6c57.png" width = "50%">
+<img src = "https://user-images.githubusercontent.com/43458619/122523967-8e67e000-d052-11eb-94d2-01cae3d3e3e2.PNG" width = "50%">
 
 
 이 Wiki는 P stage 4-OCR 수식인식기 프로젝트에 대해서 서술하는 페이지입니다.
