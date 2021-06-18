@@ -260,11 +260,11 @@ Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법�
 
 
 
-#### Language Model
+* **Language Model**
 
 
 
-#### Robust Scanner
+* **Robust Scanner**
 
 Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Robust Text Recognition](https://arxiv.org/abs/2007.07542)에서 제안한 모델로, 기존 attention 기반 text recognition model이 임의로 배치된 text 를 잘 인식하지 못한다는 한계점을 보완한다는 점에서 의의가 있습니다.
 
@@ -272,7 +272,7 @@ Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Rob
 
 
 
-### Demo
+## Demo
 
 간단한 demo를 개발함으로써 저희의 수식인식기 프로젝트가 실제 서비스로 구현될 가능성을 가짐을 보이고자 했습니다. 개발은 steamlit 오픈 소스 프레임워크를 이용하여 웹 프로그래밍을 진행했습니다. 실제 [demo 사이트 링크](http://35.74.99.158:8501/)를 통해 이미지를 업로드 하거나 마우스로 수식을 써서 결과를 확인할 수 있습니다. 
 
