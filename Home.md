@@ -131,25 +131,43 @@ text detection 및 text recognition에 관한 배경지식을 얻기위해 여�
 
   train dataset의 "level.txt"는 수식의 난이도 정보가 저장되어있는 파일로서 각 칼럼은 (경로,난이도)로 구성되어 있습니다. 각각 1 - 초등, 2 - 중등, 3 - 고등, 4 - 대학, 5 - 대학 이상 으로 구성되어 있습니다. level 별로 주로 사용되는 token의 사용 빈도가 다를 것이고, 이에 따라 sequence의 길이, aspect ratio 등의 분포도 다를 것이라 예상하여 level 별 EDA를 진행했습니다.
 
-  * level 1
+  * 수식 sequence 길이의 분포
 
-    <img src = "https://user-images.githubusercontent.com/43458619/122532902-f1aa4000-d05b-11eb-9990-adafcf74541a.PNG">
+    5개 level 모두 대체적으로 전체 데이터셋의 분포를 따르고 있습니다. 다만 level이 높아질 수록 sequence 길이의 범위와 최대값이 커집니다. 이는 고학년으로 갈 수록 좀 더 복잡한 수식을 이용함에 따라 sequence의 길이도 길어지는 것이라고 유추할 수 있습니다.
 
-  * level 2
+  * Aspect Ratio의 분포
 
-    <img src = "https://user-images.githubusercontent.com/43458619/122532955-fd960200-d05b-11eb-89e9-391417de1f0d.PNG">
+    5개 level 모두 aspect ratio 평균이 전체 데이터셋의 aspect ratio 평균과 비슷함을 확인했습니다. 분포의 형태는 조금씩 차이가 있지만 대체적으로 이미지의 너비가 높이보다 길다는 것을 확인할 수 있었습니다.
 
-  * level 3
+  * 수식이미지의 너비 및 높이 간 관계
 
-    <img src = "https://user-images.githubusercontent.com/43458619/122532989-08509700-d05c-11eb-9d8f-5d7bd2c69e48.PNG">
+    5개 level 모두 전체 데이터셋의 그래프와 같이 대체적으로 이미지는 너비의 길이가 높이보다 더 긴 형태를 띔을 확인했습니다. 다만 level 5는 다른 level보다 같은 너비에 대해 더 긴 높이를 갖는 이미지가 좀 더 많이 존재함을 알 수 있었습니다. 이는 고학년으로 갈 수록 복잡한 수식(ex. 미분 기호)을 사용함에 따라 이미지의 높이도 길어질 확률이 커질 것이라고 유추해볼 수 있었습니다.
 
-  * level 4
+  * 사용 빈도가 높은 상위 20개의 token 분포
 
-    <img src = "https://user-images.githubusercontent.com/43458619/122533022-11d9ff00-d05c-11eb-8ff8-94d86126327b.PNG">
+    분석한 결과 중괄호 및 소괄호 기호는 모든 level에서 사용 빈도가 높음을 확인했습니다. 또한 level이 높을 수록 변수 표현에 이용되는 기호가 많이 사용됨을 파악했습니다. 이는 학업 난이도가 높아질 수록 숫자보다는 기호를 더 많이 사용함을 유추할 수 있었습니다. 그리고 모든 level에 분수 token이 많이 사용하는 token 목록에 포함되는 것으로 보아 분수를 인식하는 것과 level은 서로 관련성이 얕다고 판단했습니다.
 
-  * level 5
+  아래 그림은 각 level에 따른 그래프를 나타낸 것입니다. 각 level 마다 왼쪽에는 수식 sequence 길이 및 Aspect Ratio의 분포, 사용 빈도가 높은 상위 20개의 token 분포에 대한 그래프가 있습니다. 그리고 오른쪽에는 수식이미지의 너비 및 높이 간 관계에 대한 jointplot 그래프가 있습니다.
 
-    <img src = "https://user-images.githubusercontent.com/43458619/122533061-1b636700-d05c-11eb-9894-4cc778dbf66a.PNG">
+  level 1
+
+  <img src = "https://user-images.githubusercontent.com/43458619/122532902-f1aa4000-d05b-11eb-9990-adafcf74541a.PNG">
+
+  level 2
+
+  <img src = "https://user-images.githubusercontent.com/43458619/122532955-fd960200-d05b-11eb-89e9-391417de1f0d.PNG">
+
+  level 3
+
+  <img src = "https://user-images.githubusercontent.com/43458619/122532989-08509700-d05c-11eb-9d8f-5d7bd2c69e48.PNG">
+
+  level 4
+
+  <img src = "https://user-images.githubusercontent.com/43458619/122533022-11d9ff00-d05c-11eb-8ff8-94d86126327b.PNG">
+
+  level 5
+
+  <img src = "https://user-images.githubusercontent.com/43458619/122533061-1b636700-d05c-11eb-9894-4cc778dbf66a.PNG">
 
 
 
@@ -283,12 +301,24 @@ rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발�
 
   SATRN model에 적용한 optimizer의 종류는 다음과 같습니다.
 
-  * Adam
-  * Adadelta
-  * AdamW
-  * AdamP
-  * MADGRAD
-  * NAdam
+  > * Adam
+  > * Adadelta
+  > * AdamW
+  > * AdamP
+  > * MADGRAD
+  > * NAdam
+
+  이 때, Mini SATRN 실험 환경에서 Adam, AdamW, MADGRAD를 대상으로 아래의 표1과 같이 parameter를 지정한 뒤 실험한 결과는 아래의 그래프와 같습니다. 
+
+  | optimizer | learning rate | momentum | weight decay | eps   | betas          | amsgrad |
+  | --------- | ------------- | -------- | ------------ | ----- | -------------- | ------- |
+  | Adam      | 5e-4          | X        | 0            | 1e-08 | *(0.9*, 0.999) | False   |
+  | AdamW     | 5e-4          | X        | 1e-4         | 1e-08 | (0.9, 0.999)   | False   |
+  | MADGRAD   | 5e-4          | 0.9      | 1e-4         | 1e-6  | X              | X       |
+
+  <center>표1. Mini SATRN 실험 환경에서 사용한 optimizer parameter('X'는 optimizer는 해당 parameter를 이용하지 않음을 의미한다)</center>
+
+  <img src ="https://user-images.githubusercontent.com/43458619/122547001-8b78e980-d06a-11eb-940c-890c0279baf6.png">
 
 <br>
 
@@ -349,4 +379,3 @@ Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Rob
 * score : 0.5751
 * sentence accuracy : 0.5448
 * wer : 0.1528
-
