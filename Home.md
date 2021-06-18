@@ -289,7 +289,7 @@ SATRN model에 적용한 optimizer의 종류는 다음과 같습니다.
 * MADGRAD
 * NAdam
 
-
+<br>
 
 ### 기타 시도
 
