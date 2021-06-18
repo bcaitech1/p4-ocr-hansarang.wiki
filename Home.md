@@ -1,6 +1,6 @@
 # P stage 4-OCR 한사랑 개발회 Wiki
 
-![대문이미지](https://user-images.githubusercontent.com/43458619/122492971-c7d42780-d021-11eb-9692-08b6b85a6c57.png)
+<img src = "https://user-images.githubusercontent.com/43458619/122492971-c7d42780-d021-11eb-9692-08b6b85a6c57.png" width = "50%">
 
 
 이 Wiki는 P stage 4-OCR 수식인식기 프로젝트에 대해서 서술하는 페이지입니다.
@@ -90,25 +90,25 @@ text detection 및 text recognition에 관한 배경지식을 얻기위해 여�
 
 아래의 그림과 같이 train data에 등장하는 token들 중 빈도수가 가장 적은 50개를 뽑아 그래프로 확인했습니다. 이를 통해 10회 미만으로 등장한 token들에 대한 추가적인 data가 필요하다고 판단했습니다. [사이트](http://www.hostmath.com/)를 활용하여 부족한 token들을 포함하는 수식을 train파일에 50개 정도의 data를 추가해주었습니다.
 
-![](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\token개수부족.png)
+<img src = "https://user-images.githubusercontent.com/43458619/122493506-c6572f00-d022-11eb-9f01-2e96a0f16ac6.png">
 
 #### 세로로 된 수식이미지
 
 일부 이미지의 경우 세로형태의 수식 이미지가 있음을 발견할 수 있었고 실제 학습할 때 세로 이미지를 잘 인식하지 못하는 결과를 얻었습니다.
 
-![](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\세로 이미지.png)
+<img src = "https://user-images.githubusercontent.com/43458619/122493578-e7b81b00-d022-11eb-87d5-a167c38aacea.png">
 
 이와 관련하여 aspect ratio을 확인해보니 aspect ratio가 최솟값인 이미지인 경우 위와 같이 세로로 세워진 이미지임을 확인할 수 있었습니다. 이와 관련하여 aspect ratio의 분포를 확인한 결과 아래의 그림과 같이 나왔습니다.
 
-![aspect ratio](https://user-images.githubusercontent.com/43458619/122493107-12ee3a80-d022-11eb-9fcf-622ebe661133.png)
+<img src = "https://user-images.githubusercontent.com/43458619/122493107-12ee3a80-d022-11eb-9fcf-622ebe661133.png">
 
 #### 수식 이외에 발견되는 요소
 
 일부 이미지의 경우 배경에 선이 그어져 있거나 형광펜 표시가 있거나 특정 위치에 원형 표시를 하는 등 학습과정에서 노이즈(noise)로 작용할 수 있는 요소들을 발견하였습니다.
 
-![](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\색칠.png)
+<img width="398" alt="색칠" src="https://user-images.githubusercontent.com/43458619/122493645-074f4380-d023-11eb-8963-3f827a4f07a3.png">
 
-![형광펜](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\형광펜.png)
+<img width="393" alt="형광펜" src="https://user-images.githubusercontent.com/43458619/122493719-1f26c780-d023-11eb-94ab-8b473eb68273.png">
 
 ### EDA 결론
 
@@ -169,7 +169,7 @@ def rotate_img(self, img):
 
 [SATRN](https://arxiv.org/abs/1910.04396)은 self-attention mechanism을 활용하여 이미지 상의 텍스트에 있는 글자의 two dimensional spatial dependency를 파악해 학습합니다. 결과적으로 임의적으로 배치된 텍스트를 기존 모델보다 잘 인식하고 irregular text 벤치마크에서 기존의 STR 알고리즘들 보다 평균적으로 5.7pp만큼 앞선다고 알려져있습니다.
 
-<img src = "C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\satrn_overview.png" width="65%" height="65%">
+<img width="743" alt="satrn_overview" src="https://user-images.githubusercontent.com/43458619/122493784-3e255980-d023-11eb-933d-6f8144dfaaf8.png">
 
 <center>그림 1. SATRN 구조 개요</center>
 
@@ -226,13 +226,13 @@ Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법�
 
 다양한 augmentation을 적용한 model들을 한번에 load하여 soft voting 방식으로 ensemble하려 시도했습니다. 이때 baseline에는 존재하지 않는 torch.nograd로 memory 를 절약하고자 했습니다.
 
-<img  src ="C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\앙상블.png" witdth="50%">
+<img src ="https://user-images.githubusercontent.com/43458619/122493860-5f864580-d023-11eb-8e7b-7be4700adcc7.png" witdth="50%">
 
 #### Robust Scanner
 
 Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Robust Text Recognition](https://arxiv.org/abs/2007.07542)에서 제안한 모델로, 기존 attention 기반 text recognition model이 임의로 배치된 text 를 잘 인식하지 못한다는 한계점을 보완한다는 점에서 의의가 있습니다.
 
-![robust scanner 구조](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\robust scanner.PNG)
+<img src = "https://user-images.githubusercontent.com/43458619/122493894-6f9e2500-d023-11eb-87d5-de71d001cb89.PNG", width = "60%">
 
 
 
@@ -242,8 +242,8 @@ Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Rob
 
 아래의 사진은 링크를 클릭하면 나오는 첫 화면입니다.
 
-<img src = "C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\데모 화면.PNG" width="70%"> 
+<img src = "https://user-images.githubusercontent.com/43458619/122493986-94929800-d023-11eb-94f5-81f8820895d7.PNG" width="70%"> 
 
 아래의 사진과 같이 하나의 수식 이미지를 업로드한 뒤 도출된 결과를 확인하여 정상적으로 작동함을 확인할 수 있습니다.
 
-<img src = "C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\데모 결과 사진.PNG">
+<img src = "https://user-images.githubusercontent.com/43458619/122494020-a1af8700-d023-11eb-8ca9-02cca5702337.PNG">
