@@ -38,7 +38,7 @@
 ## 팀원 소개
 
 * [박재우(JJayy)](https://github.com/JJayy)
-* [송광원(remaindere)](https://github.com/remaindere)
+* :floppy_disk:[송광원(remaindere)](https://github.com/remaindere)
 * :sparkles:[신찬엽(chanyub)](https://github.com/chanyub)
 * [조원(jo-member)](https://github.com/jo-member) 
 * :no_entry_sign:[탁금지(Atica57)](https://github.com/Atica57)
@@ -250,6 +250,8 @@ Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법�
 
 
 * **Language Model**
+
+[Misspelling Correction with Pre-trained Contextual Language Model](https://arxiv.org/pdf/2101.03204.pdf) 에서 제안한 아이디어를 바탕으로 BERT를 프로젝트에 적용해서 학습을 진행해보고자 했습니다.
 
 
 
