@@ -230,64 +230,64 @@ rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발�
 
 저희는 수식 이미지에서 임의로 배치되어 있는 텍스트가 학습에서 큰 비중을 차지할 것이라 예상했습니다. 그래서 SATRN을 기본 model로 정하면서 구조 변경, optimizer 변경 등 여러 조건들을 변경하면서 다양한 실험을 진행했습니다.
 
-#### 구조 변경
+* **구조 변경**
 
-* **locality-aware feedforward layer**
+  * **locality-aware feedforward layer**
 
-  기존 baseline에 구현된 Fully-connected feed forward를 논문에서 제시한 Convolution feed forward로 교체하고 실험을 진행했습니다.
+    기존 baseline에 구현된 Fully-connected feed forward를 논문에서 제시한 Convolution feed forward로 교체하고 실험을 진행했습니다.
 
   <img src = "https://user-images.githubusercontent.com/43458619/122513635-9c633400-d045-11eb-816d-44505608637a.png" width="60%">
 
-* **Adaptive 2D positional Encoding(A2DPE)** 
+  * **Adaptive 2D positional Encoding(A2DPE)** 
 
-  기존 baseline에서 구현된 일반적인 2D positional encoding을 논문에서 제시한 학습가능한 A2DPE으로 교체하고 실험을 진행했습니다.
+    기존 baseline에서 구현된 일반적인 2D positional encoding을 논문에서 제시한 학습가능한 A2DPE으로 교체하고 실험을 진행했습니다.
 
-  아래는 A2DPE를 정의한 수식을 나타냅니다.
+    아래는 A2DPE를 정의한 수식을 나타냅니다.
 
   <img src="https://user-images.githubusercontent.com/43458619/122513811-e4825680-d045-11eb-8888-a455b24b1134.png" width="60%">
 
-* **Backbone**
+  * **Backbone**
 
-  Encoder의 backbone을 다양한 CNN model을 적용하여 실험을 진행했습니다. 사용한 backbone model은 아래의 리스트와 같습니다.
+    Encoder의 backbone을 다양한 CNN model을 적용하여 실험을 진행했습니다. 사용한 backbone model은 아래의 리스트와 같습니다.
 
-  * [EfficientNet](https://arxiv.org/pdf/1905.11946.pdf)
-  * [DenseNet](https://arxiv.org/pdf/1608.06993.pdf)
-  * [ShallowCNN](https://link.springer.com/article/10.1007/s42452-019-1903-4)
-
-
-
-#### Mini SATRN 
-
-다양한 실험을 빠르게 진행하기 위해 SATRN 의 size를 줄인 뒤 실험을 진행했습니다. 
+    * [EfficientNet](https://arxiv.org/pdf/1905.11946.pdf)
+    * [DenseNet](https://arxiv.org/pdf/1608.06993.pdf)
+    * [ShallowCNN](https://link.springer.com/article/10.1007/s42452-019-1903-4)
 
 
 
-#### Layer Parameter 수정
+* **Mini SATRN** 
 
-* Decoder Layer 수 증가
-
-  Mini SATRN 실험환경에서 Decoder Layer의 수를 추가할 수록 성능이 향상됨을 확인했습니다.
-
-<img src = "https://user-images.githubusercontent.com/43458619/122513936-0a0f6000-d046-11eb-843a-6dd861c8a678.png" width = "70%">
-
-* Active Function 교체
-
-  Encoder의 backbone이 ShallowCNN인 실험환경에서 activation function을 ReLU대신 mish를 사용하여 실험을 진행했습니다.
-
-  <img src = "https://user-images.githubusercontent.com/43458619/122514016-2b704c00-d046-11eb-8994-13d79480df9b.png" width="70%">
+  다양한 실험을 빠르게 진행하기 위해 SATRN 의 size를 줄인 뒤 실험을 진행했습니다. 
 
 
 
-#### Optimizer 
+* **Layer Parameter 수정**
 
-SATRN model에 적용한 optimizer의 종류는 다음과 같습니다.
+  * Decoder Layer 수 증가
 
-* Adam
-* Adadelta
-* AdamW
-* AdamP
-* MADGRAD
-* NAdam
+    Mini SATRN 실험환경에서 Decoder Layer의 수를 추가할 수록 성능이 향상됨을 확인했습니다.
+
+    <img src = "https://user-images.githubusercontent.com/43458619/122513936-0a0f6000-d046-11eb-843a-6dd861c8a678.png" width = "70%">
+
+  * Active Function 교체
+
+    Encoder의 backbone이 ShallowCNN인 실험환경에서 activation function을 ReLU대신 mish를 사용하여 실험을 진행했습니다.
+
+    <img src = "https://user-images.githubusercontent.com/43458619/122514016-2b704c00-d046-11eb-8994-13d79480df9b.png" width="70%">
+
+
+
+* **Optimizer **
+
+  SATRN model에 적용한 optimizer의 종류는 다음과 같습니다.
+
+  * Adam
+  * Adadelta
+  * AdamW
+  * AdamP
+  * MADGRAD
+  * NAdam
 
 <br>
 
