@@ -79,6 +79,11 @@ text detection 및 text recognition에 관한 배경지식을 얻기위해 여�
 
 
 
+## 프로젝트 개요
+
+
+
+
 ## Data EDA
 
 * [EDA file은 여기에서 보실 수 있습니다.](https://github.com/bcaitech1/p4-ocr-hansarang/tree/main/EDA)
