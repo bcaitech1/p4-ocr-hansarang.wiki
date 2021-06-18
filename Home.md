@@ -231,7 +231,7 @@ Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법�
 
 Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Robust Text Recognition](https://arxiv.org/abs/2007.07542)에서 제안한 모델로, 기존 attention 기반 text recognition model이 임의로 배치된 text 를 잘 인식하지 못한다는 한계점을 보완한다는 점에서 의의가 있습니다.
 
-<img src = "https://user-images.githubusercontent.com/43458619/122493894-6f9e2500-d023-11eb-87d5-de71d001cb89.PNG", width = "60%">
+<img src = "https://user-images.githubusercontent.com/43458619/122493894-6f9e2500-d023-11eb-87d5-de71d001cb89.PNG" width = "60%">
 
 
 
