@@ -287,13 +287,13 @@ rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발�
 
     Mini SATRN 실험환경에서 Decoder Layer의 수를 추가할 수록 성능이 향상됨을 확인했습니다.
 
-    <img src = "https://user-images.githubusercontent.com/43458619/122513936-0a0f6000-d046-11eb-843a-6dd861c8a678.png" width = "70%">
+    <img src = "https://user-images.githubusercontent.com/43458619/122513936-0a0f6000-d046-11eb-843a-6dd861c8a678.png" width = "90%">
 
   * Active Function 교체
 
     Encoder의 backbone이 ShallowCNN인 실험환경에서 activation function을 ReLU대신 mish를 사용하여 실험을 진행했습니다.
 
-    <img src = "https://user-images.githubusercontent.com/43458619/122514016-2b704c00-d046-11eb-8994-13d79480df9b.png" width="70%">
+    <img src = "https://user-images.githubusercontent.com/43458619/122514016-2b704c00-d046-11eb-8994-13d79480df9b.png" width="90%">
 
 
 
@@ -348,7 +348,7 @@ Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법�
 
 * **Robust Scanner**
 
-Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Robust Text Recognition](https://arxiv.org/abs/2007.07542)에서 제안한 모델로, 기존 attention 기반 text recognition model이 임의로 배치된 text 를 잘 인식하지 못한다는 한계점을 보완한다는 점에서 의의가 있습니다.
+Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Robust Text Recognition](https://arxiv.org/abs/2007.07542)에서 제안한 모델입니다. 기존 attention 기반 text recognition model이 임의로 배치된 text 를 잘 인식하지 못한다는 한계점을 보완하기 위해 text 글자의 위치 정보를 학습과정에서 보강한다는 특징이 있습니다. 이러한 점이 수식인식기의 기호를 인식하는데 도움이 될 것이라 추론하여 모델 설계 및 구현을 시도해봤습니다. 
 
 <img src = "https://user-images.githubusercontent.com/43458619/122493894-6f9e2500-d023-11eb-87d5-de71d001cb89.PNG" width = "60%">
 
