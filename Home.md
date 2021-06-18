@@ -244,7 +244,7 @@ SATRN model에 적용한 optimizer의 종류는 다음과 같습니다.
 
 ### 기타 시도
 
-#### Beam search
+* **Beam search**
 
 Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법입니다. 각 step에서 탐색의 영역을 K개의 가장 가능도가 높은 토큰들로 유지하며 다음 단계를 탐색합니다. Beam search는 Beam 개수(K) 만큼 출력값을 도출하여 다양성을 주기 때문에 틀린 답을 내놓더라도 다른 sequence보다 더 알맞는 답을 도출했을거라 유추할 수 있고 이 과정을 통해 최적의 답에 가까워질 수 있습니다. 여기서 K는 사용자가 지정하는 hyper-parameter입니다. K를 크게할 수록 넓은 영역을 탐색해 보다 좋은 target sequence를 생성할 수 있지만, 그만큼 속도가 느려지기 때문에 적절하게 조절하는 것이 중요합니다. 일반적으로 5 또는 10으로 설정한다고 알려져 있습니다.
 
@@ -252,7 +252,7 @@ Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법�
 
 
 
-#### Ensemble
+* **Ensemble**
 
 다양한 augmentation을 적용한 model들을 한번에 load하여 soft voting 방식으로 ensemble하려 시도했습니다. 이때 baseline에는 존재하지 않는 torch.nograd로 memory 를 절약하고자 했습니다.
 
