@@ -15,17 +15,16 @@
 
 * [Github Link](#Github-Link)
 * [팀원 소개](#팀원-소개)
-* 팀 활동
-  * Git을 활용한 협업
-  * 논문 조사
+* [팀 활동](#팀-활동)
+  * [Git을 활용한 협업](#Git을-활용한-협업)
+  * [논문 조사](#논문-조사)
 * [프로젝트 개요](#프로젝트-개요)
 * [Data EDA](#Data-EDA)
 * [Data Augmentation](#Data-Augmentation)
 * [Model](#Model)
   * [SATRN](#SATRN)
   * [기타 시도](#기타-시도)
-* Demo
-* 추후 과제
+* [Demo](#Demo)
 
 
 
