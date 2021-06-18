@@ -1,6 +1,6 @@
 # P stage 4-OCR 한사랑 개발회 Wiki
 
-![대문이미지](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\ocr 이미지.png)
+![대문이미지](https://github.com/bcaitech1/p4-ocr-hansarang/issues/57#issue-924463952)
 
 
 이 Wiki는 P stage 4-OCR 수식인식기 프로젝트에 대해서 서술하는 페이지입니다.
