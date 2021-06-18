@@ -2,6 +2,7 @@
 
 ![ocr 이미지](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\ocr 이미지.png)
 
+
 이 Wiki는 P stage 4-OCR 수식인식기 프로젝트에 대해서 서술하는 페이지입니다.
 
 [2021-06-17 Wed] Wiki 내용 갱신되었습니다.
@@ -49,17 +50,21 @@
 
 ### Git을 활용한 협업
 
-팀원 대부분 협업의 경험이 전무했기 때문에 Pull Request 혹은 Merge에 대해 능숙하지 않았습니다. 하지만 개발자에게 있어 협업은 매우 중요하다고 생각되어 협업 도구로 널리 알려진 Github의 기능을 최대한 활용하여 협업을 원활하게 진행하고자 했습니다.
+팀원 대부분 협업의 경험이 전무했기 때문에 Pull Request 혹은 Merge에 대해 능숙하지 않았습니다. 하지만 개발자에게 있어 협업은 매우 중요하다고 생각되어 협업 도구로 널리 알려진 Github의 기능을 최대한 활용하여 협업을 원활하게 진행하고자 했습니다. 또한 [Git 작성 규칙](https://github.com/bcaitech1/p4-ocr-hansarang/blob/main/README_rule.md)을 정하고 이에 따르며 효율적으로 Git을 사용하고자 했습니다.
 
 #### discussion
 
 discussion 탭에는 각 팀원이 학습을 하면서 서로 공유하면 좋겠다고 판단되는 정보, 코드 등을 작성하여 올렸습니다.
+
+(이미지 있음)
 
 <img src ="C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\dicussion_tap.PNG" width="60%">"
 
 #### issue
 
 issue 탭은 각 팀원이 학습을 진행하면서 발견한 문제점을 작성하여 올렸습니다.
+
+(이미지 있음)
 
 <img src = "C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\issue.PNG" width = "60%" height ="60%">
 
@@ -73,41 +78,49 @@ text detection 및 text recognition에 관한 배경지식을 얻기위해 여�
 > * [Misspelling Correction with Pre-trained Contextual Language Model.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e70fb1f5-c8c9-4cdc-8b2d-07f3ab639416/Misspelling_Correction_with_Pre-trained_Contextual_Language_Model.pdf) 
 > * [CRNN.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/0ebc21c9-cc16-4fb2-a4a6-a256cf61218d/CRNN__.pdf) 
 > * [An_Attentional_Scene_Text_Recognizer_with_Flexible_Rectification.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/377feffb-ca5a-413f-bd27-aa0629871f6e/An_Attentional_Scene_Text_Recognizer_with_Flexible_Rectification.pdf) 
-> * [CBAM.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/80181adb-9d3a-45a8-a2e1-e22419a41d9e/CBAM.pdf) [Towards End-to-end Text Spotting with Convolutional Recurrent Neural Networks.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/38b4849c-f744-425c-8d96-5954e2b3371b/Towards_End-to-end_Text_Spotting_with_Convolutional_Recurrent_Neural_Networks.pdf) 
+> * [CBAM.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/80181adb-9d3a-45a8-a2e1-e22419a41d9e/CBAM.pdf)
+> * [Towards End-to-end Text Spotting with Convolutional Recurrent Neural Networks.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/38b4849c-f744-425c-8d96-5954e2b3371b/Towards_End-to-end_Text_Spotting_with_Convolutional_Recurrent_Neural_Networks.pdf) 
 > * [TextBoxes_A Fast Text Detector with a Single Deep Neural Network.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/916e1cb1-8542-4036-8535-f3c821b41ce0/TextBoxes_A_Fast_Text_Detector_with_a_Single_Deep_Neural_Network.pdf)
 
 
 
 ## Data EDA
 
-[EDA file은 여기에서 보실 수 있습니다.](https://github.com/bcaitech1/p4-ocr-hansarang/tree/main/EDA)
-
-### token 분포
-
-아래의 그림과 같이 
-
-![](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\token개수부족.png)
+* [EDA file은 여기에서 보실 수 있습니다.](https://github.com/bcaitech1/p4-ocr-hansarang/tree/main/EDA)
 
 ### 발견한 문제
+
+#### 일부 token의 data 부족
+
+아래의 그림과 같이 train data에 등장하는 token들 중 빈도수가 가장 적은 50개를 뽑아 그래프로 확인했습니다. 이를 통해 10회 미만으로 등장한 token들에 대한 추가적인 data가 필요하다고 판단했습니다. [사이트](http://www.hostmath.com/)를 활용하여 부족한 token들을 포함하는 수식을 train파일에 50개 정도의 data를 추가해주었습니다.
+
+![](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\token개수부족.png)
 
 #### 세로로 된 수식이미지
 
 일부 이미지의 경우 세로형태의 수식 이미지가 있음을 발견할 수 있었고 실제 학습할 때 세로 이미지를 잘 인식하지 못하는 결과를 얻었습니다.
 
+![](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\세로 이미지.png)
 
+이와 관련하여 aspect ratio을 확인해보니 aspect ratio가 최솟값인 이미지인 경우 위와 같이 세로로 세워진 이미지임을 확인할 수 있었습니다. 이와 관련하여 aspect ratio의 분포를 확인한 결과 아래의 그림과 같이 나왔습니다.
+
+![](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\aspect ratio.png)
 
 #### 수식 이외에 발견되는 요소
 
-일부 이미지의 경우 수식이 아닌 선이 그어져 있거나 형광펜 표시가 새겨지 있거나 특정 위치에 원형 표시를 하는 등 학습과정에서 노이즈(noise)로 작용할 수 있는 요소들을 발견하였습니다.
+일부 이미지의 경우 배경에 선이 그어져 있거나 형광펜 표시가 있거나 특정 위치에 원형 표시를 하는 등 학습과정에서 노이즈(noise)로 작용할 수 있는 요소들을 발견하였습니다.
 
+![](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\색칠.png)
 
+![형광펜](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\형광펜.png)
 
 ### EDA 결론
 
 EDA를 통해 얻은 결론을 정리하면 아래와 같습니다.
 
+* data의 수가 적은 token에 대해 외부 data를 추가해주어야 함
 * 세로로 된 이미지를 인식할 수 있는 방법을 고안해야 함
-* 
+* 이미지의 노이즈(noise)를 최대한 줄이는 방법을 고안해야 함
 
 
 
@@ -146,7 +159,7 @@ def rotate_img(self, img):
 
 이진화(binarization)은 이미지의 모든 픽셀을 오로지 흑과 백으로만 표현하는 것을 말합니다. 이진화를 할 때는 gray scale을 적용한 뒤 이진화를 진행합니다.
 
-이진화를 적용할 경우 이미지의 노이즈(noise)를 제거하여 학습의 효과를 더 높일 수 있습니다.
+이진화를 적용할 경우 이미지에서 수식 token을 제외한 나머지 노이즈(noise)를 줄여 학습의 효과를 더 높일 수 있습니다.
 
 ### Normalization
 
@@ -166,29 +179,64 @@ def rotate_img(self, img):
 
 저희는 수식 이미지에서 임의로 배치되어 있는 텍스트가 학습에서 큰 비중을 차지할 것이라 예상했습니다. 그래서 SATRN을 기본 model로 정하면서 구조 변경, optimizer 변경 등 다양한 실험을 진행했습니다.
 
+#### 구조 변경
+
+* locality-aware feedforward layer
+
+  기존 baseline 에 존재하는 
+
+* Adaptive 2D positional Encoding 
+
+  Baseline에서 구현된 일반적인 2D positional encoding에서 논문에서 제시한 학습가능한 adaptive 2D positional encoding으로 변경
+
+* Backbone
+
+  Encoder의 backbone을 다양한 CNN model을 적용하여 실험을 진행했습니다. 사용한 backbone model은 아래의 리스트와 같습니다.
+
+  * [EfficientNet](https://arxiv.org/pdf/1905.11946.pdf)
+  * [DenseNet](https://arxiv.org/pdf/1608.06993.pdf)
+  * ShallowCNN
+
+* Mini SATRN for fast experiment
+
+다양한 실험을 빠르게 진행하기 위해 SATRN 의 size를 줄여서 Mini SATRN으로 다양한 
 
 
-#### mini SATRN
 
+#### Optimizer 
 
+SATRN model에 적용한 optimizer의 종류는 다음과 같습니다.
 
-### Optimizer & Scheduler
-
-
+* Adam
+* Adadelta
+* AdamW
+* AdamP
+* MADGRAD
+* NAdam
 
 
 
 ### 기타 시도
 
-#### beam search
+#### Beam search
+
+Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법입니다. 각 step에서 탐색의 영역을 K개의 가장 가능도가 높은 토큰들로 유지하며 다음 단계를 탐색합니다. Beam search는 Beam 개수(K) 만큼 출력값을 도출하여 다양성을 주기 때문에 틀린 답을 내놓더라도 다른 sequence보다 더 알맞는 답을 도출했을거라 유추할 수 있고 이 과정을 통해 최적의 답에 가까워질 수 있습니다. 여기서 K는 사용자가 지정하는 hyper-parameter입니다. K를 크게할 수록 넓은 영역을 탐색해 보다 좋은 target sequence를 생성할 수 있지만, 그만큼 속도가 느려지기 때문에 적절하게 조절하는 것이 중요합니다. 일반적으로 5 또는 10으로 설정한다고 알려져 있습니다.
+
+저희는 수식 인식기 프로젝트에 적합한 Beam search 를 구현하기 위해 token을 뽑을 때 argmax를 사용해 각 step마다 beam size K 만큼 token을 뽑아 최대한 적합한 sequence를 선택하려 시도했습니다.
 
 
 
 #### Ensemble
 
+다양한 augmentation을 적용한 model들을 한번에 load하여 soft voting 방식으로 ensemble하려 시도했습니다. 이때 baseline에는 존재하지 않는 torch.nograd로 memory 를 절약하고자 했습니다.
 
+<img  src ="C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\앙상블.png" witdth="50%">
 
 #### Robust Scanner
+
+Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Robust Text Recognition](https://arxiv.org/abs/2007.07542)에서 제안한 모델로, 기존 attention 기반 text recognition model이 임의로 배치된 text 를 잘 인식하지 못한다는 한계점을 보완한다는 점에서 의의가 있습니다.
+
+![robust scanner 구조](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\robust scanner.PNG)
 
 
 
