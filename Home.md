@@ -342,7 +342,7 @@ Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Rob
 
 ## 회고
 
-**팀 순위 -  <span class="evidence">12팀 중 5등</span>**
+**팀 순위 -  12팀 중 5등**
 
 **LB Score**
 
