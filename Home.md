@@ -13,7 +13,7 @@
 
 
 
-## 목차
+## Table of Contents
 
 * [Github Link](#Github-Link)
 * [팀원 소개](#팀원-소개)
@@ -39,10 +39,10 @@
 
 * [박재우(JJayy)](https://github.com/JJayy)
 * [송광원(remaindere)](https://github.com/remaindere)
-* [신찬엽(chanyub)](https://github.com/chanyub)
+* :sparkles:[신찬엽(chanyub)](https://github.com/chanyub)
 * [조원(jo-member)](https://github.com/jo-member) 
-* [탁금지(Atica57)](https://github.com/Atica57)
-* [허재섭(shjas94)](https://github.com/shjas94)
+* :no_entry_sign:[탁금지(Atica57)](https://github.com/Atica57)
+* :spades:[허재섭(shjas94)](https://github.com/shjas94)
 
 
 
@@ -134,34 +134,23 @@ EDA를 통해 얻은 결론을 정리하면 아래와 같습니다.
 
 EDA를 통해 Aspect Ratio가 평균적으로 4.0에 가깝다는 것을 확인하여 기존 input 이미지의 사이즈 128 X 128에서 100 X 400으로 이미지 크기를 재설정(Resize)하여 dataset을 구성하였습니다.
 
+
+
 ### Rotate
 
 EDA에서 언급한 바와 같이 세로로 된 이미지의 인식률을 높이기 위해서는 이미지를 90도 반시계(혹은 시계) 방향으로 회전시킬 필요가 있었습니다. 저희는 opencv 라이브러리가 제공하는 rotation 함수를 이용해 이미지를 불러와 세로로 긴 이미지를 50% 확률로 시계방향 회전, 50% 확률로 반시계방향으로 회전하도록 dataset을 구성하였습니다.
 
-아래는 rotation를 적용하는 코드의 예시입니다.
-
-```python
-def rotate_img(self, img):
-    '''
-    input : PIL image
-    output : rotated image
-    '''
-    img = np.array(img)
-    prob = np.random.rand(1)
-    if prob < 0.5:
-        img_rotated = cv2.rotate(img, cv2.ROTATE_90_CLOCKWISE)
-    else:
-        img_rotated = cv2.rotate(img, cv2.ROTATE_90_COUNTERCLOCKWISE)
-    return Image.fromarray(img_rotated)
-```
+rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발생하는 문제 해결]](https://github.com/bcaitech1/p4-ocr-hansarang/discussions/26)를 통해서 확인할 수 있습니다.
 
 
 
 ### binarization
 
-이진화(binarization)은 이미지의 모든 픽셀을 오로지 흑과 백으로만 표현하는 것을 말합니다. 이진화를 할 때는 gray scale을 적용한 뒤 이진화를 진행합니다.
+이진화(binarization)은 이미지의 모든 픽셀을 오로지 흑과 백으로만 표현하는 것을 말합니다. 이진화를 할 때는 gray scale을 적용한 뒤 이진화를 진행합니다. 이진화를 적용할 경우 이미지에서 수식 token을 제외한 나머지 노이즈(noise)를 줄여 학습의 효과를 더 높일 수 있습니다.
 
-이진화를 적용할 경우 이미지에서 수식 token을 제외한 나머지 노이즈(noise)를 줄여 학습의 효과를 더 높일 수 있습니다.
+이진화를 적용하는 코드의 예시는 [[discussion-이진화 및 가로 세로 선 제거 방법]](https://github.com/bcaitech1/p4-ocr-hansarang/discussions/48)를 통해서 확인할 수 있습니다.
+
+
 
 ### Normalization
 
@@ -175,7 +164,7 @@ def rotate_img(self, img):
 
 [SATRN](https://arxiv.org/abs/1910.04396)은 self-attention mechanism을 활용하여 이미지 상의 텍스트에 있는 글자의 two dimensional spatial dependency를 파악해 학습합니다. 결과적으로 임의적으로 배치된 텍스트를 기존 모델보다 잘 인식하고 irregular text 벤치마크에서 기존의 STR 알고리즘들 보다 평균적으로 5.7pp만큼 앞선다고 알려져있습니다.
 
-<img width="743" alt="satrn_overview" src="https://user-images.githubusercontent.com/43458619/122493784-3e255980-d023-11eb-933d-6f8144dfaaf8.png" width="60%">
+<img alt="satrn_overview" src="https://user-images.githubusercontent.com/43458619/122493784-3e255980-d023-11eb-933d-6f8144dfaaf8.png" width="75%">
 
 <center>그림 1. SATRN 구조 개요</center>
 
@@ -187,15 +176,15 @@ def rotate_img(self, img):
 
   기존 baseline에 구현된 Fully-connected feed forward를 논문에서 제시한 Convolution feed forward로 교체하고 실험을 진행했습니다.
 
-  <img src = "https://user-images.githubusercontent.com/43458619/122513635-9c633400-d045-11eb-816d-44505608637a.png" width="100%">
+  <img src = "https://user-images.githubusercontent.com/43458619/122513635-9c633400-d045-11eb-816d-44505608637a.png" width="70%">
 
 * **Adaptive 2D positional Encoding** 
 
   기존 baseline에서 구현된 일반적인 2D positional encoding을 논문에서 제시한 학습가능한 adaptive 2D positional encoding으로 교체하고 실험을 진행했습니다.
 
-  아래의 그림은 ~~~~
+  아래의 수식은 
 
-  <img src="https://user-images.githubusercontent.com/43458619/122513811-e4825680-d045-11eb-8888-a455b24b1134.png" width="100%">
+  <img src="https://user-images.githubusercontent.com/43458619/122513811-e4825680-d045-11eb-8888-a455b24b1134.png" width="70%">
 
 * **Backbone**
 
@@ -256,7 +245,7 @@ Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법�
 
 다양한 augmentation을 적용한 model들을 한번에 load하여 soft voting 방식으로 ensemble하려 시도했습니다. 이때 baseline에는 존재하지 않는 torch.nograd로 memory 를 절약하고자 했습니다.
 
-<img src ="https://user-images.githubusercontent.com/43458619/122493860-5f864580-d023-11eb-8e7b-7be4700adcc7.png" witdth="50%">
+<img src ="https://user-images.githubusercontent.com/43458619/122493860-5f864580-d023-11eb-8e7b-7be4700adcc7.png" width="70%">
 
 
 
