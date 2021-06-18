@@ -178,11 +178,11 @@ rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발�
 
   <img src = "https://user-images.githubusercontent.com/43458619/122513635-9c633400-d045-11eb-816d-44505608637a.png" width="70%">
 
-* **Adaptive 2D positional Encoding** 
+* **Adaptive 2D positional Encoding(A2DPE)** 
 
-  기존 baseline에서 구현된 일반적인 2D positional encoding을 논문에서 제시한 학습가능한 adaptive 2D positional encoding으로 교체하고 실험을 진행했습니다.
+  기존 baseline에서 구현된 일반적인 2D positional encoding을 논문에서 제시한 학습가능한 A2DPE으로 교체하고 실험을 진행했습니다.
 
-  아래의 수식은 
+  아래는 A2DPE를 정의한 수식을 나타냅니다.
 
   <img src="https://user-images.githubusercontent.com/43458619/122513811-e4825680-d045-11eb-8888-a455b24b1134.png" width="70%">
 
