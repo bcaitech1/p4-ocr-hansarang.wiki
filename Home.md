@@ -1,4 +1,4 @@
-:sunrise_over_mountains:# P stage 4-OCR 한사랑 개발회 Wiki
+# :sunrise_over_mountains:P stage 4-OCR 한사랑 개발회 Wiki
 
 <img src = "https://user-images.githubusercontent.com/43458619/122523967-8e67e000-d052-11eb-94d2-01cae3d3e3e2.PNG" width = "50%">
 
