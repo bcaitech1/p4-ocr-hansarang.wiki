@@ -1,6 +1,6 @@
 # P stage 4-OCR 한사랑 개발회 Wiki
 
-![대문이미지](https://github.com/bcaitech1/p4-ocr-hansarang/issues/57#issue-924463952)
+![대문이미지](https://user-images.githubusercontent.com/43458619/122492971-c7d42780-d021-11eb-9692-08b6b85a6c57.png)
 
 
 이 Wiki는 P stage 4-OCR 수식인식기 프로젝트에 대해서 서술하는 페이지입니다.
