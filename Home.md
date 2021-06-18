@@ -21,6 +21,9 @@
   * [Git을 활용한 협업](#Git을-활용한-협업)
   * [논문 조사](#논문-조사)
 * [Data EDA](#Data-EDA)
+  * [EDA 개요](#EDA-개요)
+  * [발견한 문제](#발견한-문제)
+  * [EDA 결론](#EDA-결론)
 * [Data Augmentation](#Data-Augmentation)
 * [Model](#Model)
   * [SATRN](#SATRN)
@@ -88,27 +91,89 @@ text detection 및 text recognition에 관한 배경지식을 얻기위해 여�
 
 ## Data EDA
 
-* [EDA file은 여기에서 보실 수 있습니다.](https://github.com/bcaitech1/p4-ocr-hansarang/tree/main/EDA)
+※ [EDA file은 여기에서 보실 수 있습니다.](https://github.com/bcaitech1/p4-ocr-hansarang/tree/main/EDA)
+
+### EDA 개요
+
+사전에 주어진 총 10만장(출력물 5만장, 손글씨 5만장)의 학습 데이터는 어떤 특징을 갖고 있는지 시각화하고 분석했습니다. 세부적으로 수행한 내용은 다음과 같습니다.
+
+> * 수식 sequence 길이의 분포
+> * Aspect Ratio의 분포
+> * 수식 이미지의 너비 및 높이 간 관계
+> * 사용 빈도가 높은 상위 20개의 token 분포
+> *  level별 분석 결과
+
+
+
+* 수식 sequence 길이의 분포
+
+  수식의 ground truth sequence 길이의 분포를 막대그래프로 시각화한 결과 평균적으로 10 ~ 20 사이의 값을 가짐을 확인하였습니다.
+
+  <img src = "https://user-images.githubusercontent.com/43458619/122532530-91b39980-d05b-11eb-9483-284a971fe70e.PNG">
+
+* Aspect Ratio의 분포
+
+  수식이미지의 높이 대비 너비의 비율 분포를 막대그래프로 시각화한 결과 평균적으로 4.3 임을 확인하였습니다. 이를 통해, 평균적으로 이미지가 너비 길이가 높이 길이보다 약 4배 더 길다는 것을 알 수 있었습니다.
+
+  <img src = "https://user-images.githubusercontent.com/43458619/122493107-12ee3a80-d022-11eb-9fcf-622ebe661133.png">
+
+* 수식이미지의 너비 및 높이 간 관계
+
+  수식이미지의 너비 및 높이의 관계를 seaborn의 jointplot로 시각화한 결과 대체적으로 이미지는 너비의 길이가 높이보다 더 긴 형태를 띄는 것을 확인하였습니다.
+
+   <img src = "https://user-images.githubusercontent.com/43458619/122532740-cde6fa00-d05b-11eb-84ed-416784b45b1d.PNG">
+
+* 사용 빈도가 높은 상위 20개의 token 분포
+
+  수식의 ground truth을 구성하는 전체 token 중 사용 빈도가 높은 상위 20개의 token의 분포를 막대그래프로 표현했습니다. 분석결과 중괄호 기호가 가장 많이 사용되었으며 
+
+  <img src = "https://user-images.githubusercontent.com/43458619/122532818-ddfed980-d05b-11eb-9a8c-9567385a08af.PNG">
+
+*  level별 분석 결과
+
+  train dataset의 "level.txt"는 수식의 난이도 정보가 저장되어있는 파일로서 각 칼럼은 (경로,난이도)로 구성되어 있습니다. 각각 1 - 초등, 2 - 중등, 3 - 고등, 4 - 대학, 5 - 대학 이상 으로 구성되어 있습니다. level 별로 주로 사용되는 token의 사용 빈도가 다를 것이고, 이에 따라 sequence의 길이, aspect ratio 등의 분포도 다를 것이라 예상하여 level 별 EDA를 진행했습니다.
+
+  * level 1
+
+    <img src = "https://user-images.githubusercontent.com/43458619/122532902-f1aa4000-d05b-11eb-9990-adafcf74541a.PNG">
+
+  * level 2
+
+    <img src = "https://user-images.githubusercontent.com/43458619/122532955-fd960200-d05b-11eb-89e9-391417de1f0d.PNG">
+
+  * level 3
+
+    <img src = "https://user-images.githubusercontent.com/43458619/122532989-08509700-d05c-11eb-9d8f-5d7bd2c69e48.PNG">
+
+  * level 4
+
+    <img src = "https://user-images.githubusercontent.com/43458619/122533022-11d9ff00-d05c-11eb-8ff8-94d86126327b.PNG">
+
+  * level 5
+
+    <img src = "https://user-images.githubusercontent.com/43458619/122533061-1b636700-d05c-11eb-9894-4cc778dbf66a.PNG">
+
+
 
 ### 발견한 문제
 
-#### 일부 token의 data 부족
+EDA 수행 과정에서 학습에 상당한 영향을 줄 것으로 예상되는 문제점을 정리하면 아래와 같습니다.
+
+* **일부 token의 data 부족** 
 
 아래의 그림과 같이 train data에 등장하는 token들 중 빈도수가 가장 적은 50개를 뽑아 그래프로 확인했습니다. 이를 통해 10회 미만으로 등장한 token들에 대한 추가적인 data가 필요하다고 판단했습니다. [사이트](http://www.hostmath.com/)를 활용하여 부족한 token들을 포함하는 수식을 train파일에 50개 정도의 data를 추가해주었습니다.
 
 <img src = "https://user-images.githubusercontent.com/43458619/122493506-c6572f00-d022-11eb-9f01-2e96a0f16ac6.png">
 
-#### 세로로 된 수식이미지
+* **세로로 된 수식이미지**
 
 일부 이미지의 경우 세로형태의 수식 이미지가 있음을 발견할 수 있었고 실제 학습할 때 세로 이미지를 잘 인식하지 못하는 결과를 얻었습니다.
 
 <img src = "https://user-images.githubusercontent.com/43458619/122493578-e7b81b00-d022-11eb-87d5-a167c38aacea.png">
 
-이와 관련하여 aspect ratio을 확인해보니 aspect ratio가 최솟값인 이미지인 경우 위와 같이 세로로 세워진 이미지임을 확인할 수 있었습니다. 이와 관련하여 aspect ratio의 분포를 확인한 결과 아래의 그림과 같이 나왔습니다.
+이와 관련하여 aspect ratio을 재확인해보니 aspect ratio가 최솟값인 이미지인 경우 위와 같이 세로로 세워진 이미지임을 확인할 수 있었습니다. 
 
-<img src = "https://user-images.githubusercontent.com/43458619/122493107-12ee3a80-d022-11eb-9fcf-622ebe661133.png">
-
-#### 수식 이외에 발견되는 요소
+* **수식 이외에 발견되는 요소**
 
 일부 이미지의 경우 배경에 선이 그어져 있거나 형광펜 표시가 있거나 특정 위치에 원형 표시를 하는 등 학습과정에서 노이즈(noise)로 작용할 수 있는 요소들을 발견하였습니다.
 
