@@ -279,7 +279,7 @@ rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발�
 
 
 
-* **Optimizer **
+- **Optimizer**
 
   SATRN model에 적용한 optimizer의 종류는 다음과 같습니다.
 
