@@ -38,7 +38,7 @@
 ## 팀원 소개
 
 * [박재우(JJayy)](https://github.com/JJayy)
-* [송광원(remaindere)]()
+* [송광원(remaindere)](https://github.com/remaindere)
 * [신찬엽(chanyub)](https://github.com/chanyub)
 * [조원(jo-member)](https://github.com/jo-member) 
 * [탁금지(Atica57)](https://github.com/Atica57)
@@ -56,17 +56,13 @@
 
 discussion 탭에는 각 팀원이 학습을 하면서 서로 공유하면 좋겠다고 판단되는 정보, 코드 등을 작성하여 올렸습니다.
 
-(이미지 있음)
-
-<img src ="C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\dicussion_tap.PNG" width="60%">"
+<img src ="https://user-images.githubusercontent.com/43458619/122493212-416c1580-d022-11eb-93d3-11bb5e92cd78.PNG" width="60%">"
 
 #### issue
 
 issue 탭은 각 팀원이 학습을 진행하면서 발견한 문제점을 작성하여 올렸습니다.
 
-(이미지 있음)
-
-<img src = "C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\issue.PNG" width = "60%" height ="60%">
+<img src = "https://user-images.githubusercontent.com/43458619/122493322-75473b00-d022-11eb-83db-735e2baf30d0.PNG" width = "60%" height ="60%">
 
 
 
@@ -104,7 +100,7 @@ text detection 및 text recognition에 관한 배경지식을 얻기위해 여�
 
 이와 관련하여 aspect ratio을 확인해보니 aspect ratio가 최솟값인 이미지인 경우 위와 같이 세로로 세워진 이미지임을 확인할 수 있었습니다. 이와 관련하여 aspect ratio의 분포를 확인한 결과 아래의 그림과 같이 나왔습니다.
 
-![](C:\Users\TGJ\Desktop\BoostCamp_AI\P_stage\4_stage\깃문서 작성\aspect ratio.png)
+![aspect ratio](https://user-images.githubusercontent.com/43458619/122493107-12ee3a80-d022-11eb-9fcf-622ebe661133.png)
 
 #### 수식 이외에 발견되는 요소
 
