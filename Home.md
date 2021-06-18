@@ -18,7 +18,6 @@
 * [팀 활동](#팀-활동)
   * [Git을 활용한 협업](#Git을-활용한-협업)
   * [논문 조사](#논문-조사)
-* [프로젝트 개요](#프로젝트-개요)
 * [Data EDA](#Data-EDA)
 * [Data Augmentation](#Data-Augmentation)
 * [Model](#Model)
@@ -51,13 +50,17 @@
 
 팀원 대부분 협업의 경험이 전무했기 때문에 Pull Request 혹은 Merge에 대해 능숙하지 않았습니다. 하지만 개발자에게 있어 협업은 매우 중요하다고 생각되어 협업 도구로 널리 알려진 Github의 기능을 최대한 활용하여 협업을 원활하게 진행하고자 했습니다. 또한 [Git 작성 규칙](https://github.com/bcaitech1/p4-ocr-hansarang/blob/main/README_rule.md)을 정하고 이에 따르며 효율적으로 Git을 사용하고자 했습니다.
 
-#### discussion
+
+
+* discussion
 
 discussion 탭에는 각 팀원이 학습을 하면서 서로 공유하면 좋겠다고 판단되는 정보, 코드 등을 작성하여 올렸습니다.
 
 <img src ="https://user-images.githubusercontent.com/43458619/122493212-416c1580-d022-11eb-93d3-11bb5e92cd78.PNG" width="60%">"
 
-#### issue
+
+
+* issue
 
 issue 탭은 각 팀원이 학습을 진행하면서 발견한 문제점을 작성하여 올렸습니다.
 
@@ -77,9 +80,6 @@ text detection 및 text recognition에 관한 배경지식을 얻기위해 여�
 > * [Towards End-to-end Text Spotting with Convolutional Recurrent Neural Networks.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/38b4849c-f744-425c-8d96-5954e2b3371b/Towards_End-to-end_Text_Spotting_with_Convolutional_Recurrent_Neural_Networks.pdf) 
 > * [TextBoxes_A Fast Text Detector with a Single Deep Neural Network.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/916e1cb1-8542-4036-8535-f3c821b41ce0/TextBoxes_A_Fast_Text_Detector_with_a_Single_Deep_Neural_Network.pdf)
 
-
-
-## 프로젝트 개요
 
 
 
@@ -173,33 +173,57 @@ def rotate_img(self, img):
 
 [SATRN](https://arxiv.org/abs/1910.04396)은 self-attention mechanism을 활용하여 이미지 상의 텍스트에 있는 글자의 two dimensional spatial dependency를 파악해 학습합니다. 결과적으로 임의적으로 배치된 텍스트를 기존 모델보다 잘 인식하고 irregular text 벤치마크에서 기존의 STR 알고리즘들 보다 평균적으로 5.7pp만큼 앞선다고 알려져있습니다.
 
-<img width="743" alt="satrn_overview" src="https://user-images.githubusercontent.com/43458619/122493784-3e255980-d023-11eb-933d-6f8144dfaaf8.png">
+<img width="743" alt="satrn_overview" src="https://user-images.githubusercontent.com/43458619/122493784-3e255980-d023-11eb-933d-6f8144dfaaf8.png" width="60%">
 
 <center>그림 1. SATRN 구조 개요</center>
 
-저희는 수식 이미지에서 임의로 배치되어 있는 텍스트가 학습에서 큰 비중을 차지할 것이라 예상했습니다. 그래서 SATRN을 기본 model로 정하면서 구조 변경, optimizer 변경 등 다양한 실험을 진행했습니다.
+저희는 수식 이미지에서 임의로 배치되어 있는 텍스트가 학습에서 큰 비중을 차지할 것이라 예상했습니다. 그래서 SATRN을 기본 model로 정하면서 구조 변경, optimizer 변경 등 여러 조건들을 변경하면서 다양한 실험을 진행했습니다.
 
 #### 구조 변경
 
-* locality-aware feedforward layer
+* **locality-aware feedforward layer**
 
-  기존 baseline 에 존재하는 
+  기존 baseline에 구현된 Fully-connected feed forward를 논문에서 제시한 Convolution feed forward로 교체하고 실험을 진행했습니다.
 
-* Adaptive 2D positional Encoding 
+  <img src = "https://user-images.githubusercontent.com/43458619/122513635-9c633400-d045-11eb-816d-44505608637a.png" width="100%">
 
-  Baseline에서 구현된 일반적인 2D positional encoding에서 논문에서 제시한 학습가능한 adaptive 2D positional encoding으로 변경
+* **Adaptive 2D positional Encoding** 
 
-* Backbone
+  기존 baseline에서 구현된 일반적인 2D positional encoding을 논문에서 제시한 학습가능한 adaptive 2D positional encoding으로 교체하고 실험을 진행했습니다.
+
+  아래의 그림은 ~~~~
+
+  <img src="https://user-images.githubusercontent.com/43458619/122513811-e4825680-d045-11eb-8888-a455b24b1134.png" width="100%">
+
+* **Backbone**
 
   Encoder의 backbone을 다양한 CNN model을 적용하여 실험을 진행했습니다. 사용한 backbone model은 아래의 리스트와 같습니다.
 
   * [EfficientNet](https://arxiv.org/pdf/1905.11946.pdf)
   * [DenseNet](https://arxiv.org/pdf/1608.06993.pdf)
-  * ShallowCNN
+  * [ShallowCNN](https://link.springer.com/article/10.1007/s42452-019-1903-4)
 
-* Mini SATRN for fast experiment
 
-다양한 실험을 빠르게 진행하기 위해 SATRN 의 size를 줄여서 Mini SATRN으로 다양한 
+
+#### Mini SATRN 
+
+다양한 실험을 빠르게 진행하기 위해 SATRN 의 size를 줄인 뒤 실험을 진행했습니다. 
+
+
+
+#### Layer Parameter 수정
+
+* Decoder Layer 수 증가
+
+  Mini SATRN 실험환경에서 Decoder Layer의 수를 추가할 수록 성능이 향상됨을 확인했습니다.
+
+<img src = "https://user-images.githubusercontent.com/43458619/122513936-0a0f6000-d046-11eb-843a-6dd861c8a678.png", width = "80%">
+
+* Active Function 교체
+
+  Encoder의 backbone이 ShallowCNN인 실험환경에서 activation function을 ReLU대신 mish를 사용하여 실험을 진행했습니다.
+
+  <img src = "https://user-images.githubusercontent.com/43458619/122514016-2b704c00-d046-11eb-8994-13d79480df9b.png" width="80%">
 
 
 
@@ -231,6 +255,12 @@ Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법�
 다양한 augmentation을 적용한 model들을 한번에 load하여 soft voting 방식으로 ensemble하려 시도했습니다. 이때 baseline에는 존재하지 않는 torch.nograd로 memory 를 절약하고자 했습니다.
 
 <img src ="https://user-images.githubusercontent.com/43458619/122493860-5f864580-d023-11eb-8e7b-7be4700adcc7.png" witdth="50%">
+
+
+
+#### Language Model
+
+
 
 #### Robust Scanner
 
