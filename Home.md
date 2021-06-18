@@ -77,13 +77,13 @@
 
     text detection 및 text recognition에 관한 배경지식을 얻기위해 여러 논문을 읽고 서로 리뷰하는 시간을 가졌습니다. 리뷰한 논문의 요약본 리스트는 아래와 같습니다.
 
-    > * [CSTR.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/0dce4916-8fbf-4c76-a1e3-b330d2d8230b/CSTR.pdf)
-    > * [Misspelling Correction with Pre-trained Contextual Language Model.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e70fb1f5-c8c9-4cdc-8b2d-07f3ab639416/Misspelling_Correction_with_Pre-trained_Contextual_Language_Model.pdf) 
-    > * [CRNN.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/0ebc21c9-cc16-4fb2-a4a6-a256cf61218d/CRNN__.pdf) 
-    > * [An_Attentional_Scene_Text_Recognizer_with_Flexible_Rectification.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/377feffb-ca5a-413f-bd27-aa0629871f6e/An_Attentional_Scene_Text_Recognizer_with_Flexible_Rectification.pdf) 
-    > * [CBAM.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/80181adb-9d3a-45a8-a2e1-e22419a41d9e/CBAM.pdf)
-    > * [Towards End-to-end Text Spotting with Convolutional Recurrent Neural Networks.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/38b4849c-f744-425c-8d96-5954e2b3371b/Towards_End-to-end_Text_Spotting_with_Convolutional_Recurrent_Neural_Networks.pdf) 
-    > * [TextBoxes_A Fast Text Detector with a Single Deep Neural Network.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/916e1cb1-8542-4036-8535-f3c821b41ce0/TextBoxes_A_Fast_Text_Detector_with_a_Single_Deep_Neural_Network.pdf)
+    > * [CSTR.pdf](https://github.com/bcaitech1/p4-ocr-hansarang/blob/main/papers/CSTR.pdf)
+    > * [Misspelling Correction with Pre-trained Contextual Language Model.pdf](https://github.com/bcaitech1/p4-ocr-hansarang/blob/main/papers/Misspelling%20Correction%20with%20Pre-trained%20Contextual%20Language%20Model.pdf) 
+    > * [CRNN.pdf](https://github.com/bcaitech1/p4-ocr-hansarang/blob/main/papers/CRNN.pdf) 
+    > * [An_Attentional_Scene_Text_Recognizer_with_Flexible_Rectification.pdf](https://github.com/bcaitech1/p4-ocr-hansarang/blob/main/papers/An_Attentional_Scene_Text_Recognizer_with_Flexible_Rectification.pdf) 
+    > * [CBAM.pdf](https://github.com/bcaitech1/p4-ocr-hansarang/blob/main/papers/CBAM.pdf)
+    > * [Towards End-to-end Text Spotting with Convolutional Recurrent Neural Networks.pdf](https://github.com/bcaitech1/p4-ocr-hansarang/blob/main/papers/Towards%20End-to-end%20Text%20Spotting%20with%20Convolutional%20Recurrent%20Neural%20Networks.pdf) 
+    > * [TextBoxes_A Fast Text Detector with a Single Deep Neural Network.pdf](https://github.com/bcaitech1/p4-ocr-hansarang/blob/main/papers/TextBoxes_A%20Fast%20Text%20Detector%20with%20a%20Single%20Deep%20Neural%20Network.pdf)
 
     <br>
 
