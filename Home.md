@@ -2,8 +2,8 @@
 
 <img src = "https://user-images.githubusercontent.com/43458619/122523967-8e67e000-d052-11eb-94d2-01cae3d3e3e2.PNG" width = "50%">
 
-
-이 Wiki는 P stage 4-OCR 수식인식기 프로젝트에 대해서 서술하는 페이지입니다.
+<br><br>
+**이 Wiki는 P stage 4-OCR 수식인식기 프로젝트에 대해서 서술하는 페이지입니다.**
 
 [2021-06-18 Fri] Wiki 내용 갱신되었습니다.
 
@@ -11,7 +11,7 @@
 
 [2021-05-27 Thur] Wiki 페이지 개설했습니다.
 
-
+<br>
 
 ## Table of Contents
 
@@ -30,13 +30,13 @@
   * [기타 시도](#기타-시도)
 * [Demo](#Demo)
 
-
+<br>
 
 ## Github Link 
 
 [p4-ocr-hansarang](https://github.com/bcaitech1/p4-ocr-hansarang)
 
-
+<br>
 
 ## 팀원 소개
 
@@ -47,7 +47,7 @@
 * :no_entry_sign:[탁금지(Atica57)](https://github.com/Atica57)
 * :spades:[허재섭(shjas94)](https://github.com/shjas94)
 
-
+<br>
 
 ## 팀 활동
 
@@ -56,22 +56,21 @@
 팀원 대부분 협업의 경험이 전무했기 때문에 Pull Request 혹은 Merge에 대해 능숙하지 않았습니다. 하지만 개발자에게 있어 협업은 매우 중요하다고 생각되어 협업 도구로 널리 알려진 Github의 기능을 최대한 활용하여 협업을 원활하게 진행하고자 했습니다. 또한 [Git 작성 규칙](https://github.com/bcaitech1/p4-ocr-hansarang/blob/main/README_rule.md)을 정하고 이에 따르며 효율적으로 Git을 사용하고자 했습니다.
 
 
-
-* discussion
+* **discussion**
 
 discussion 탭에는 각 팀원이 학습을 하면서 서로 공유하면 좋겠다고 판단되는 정보, 코드 등을 작성하여 올렸습니다.
 
 <img src ="https://user-images.githubusercontent.com/43458619/122493212-416c1580-d022-11eb-93d3-11bb5e92cd78.PNG" width="60%">"
 
+<br>
 
-
-* issue
+* **issue**
 
 issue 탭은 각 팀원이 학습을 진행하면서 발견한 문제점을 작성하여 올렸습니다.
 
 <img src = "https://user-images.githubusercontent.com/43458619/122493322-75473b00-d022-11eb-83db-735e2baf30d0.PNG" width = "60%" height ="60%">
 
-
+<br>
 
 ### 논문 조사 및 정리
 
@@ -85,9 +84,7 @@ text detection 및 text recognition에 관한 배경지식을 얻기위해 여�
 > * [Towards End-to-end Text Spotting with Convolutional Recurrent Neural Networks.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/38b4849c-f744-425c-8d96-5954e2b3371b/Towards_End-to-end_Text_Spotting_with_Convolutional_Recurrent_Neural_Networks.pdf) 
 > * [TextBoxes_A Fast Text Detector with a Single Deep Neural Network.pdf](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/916e1cb1-8542-4036-8535-f3c821b41ce0/TextBoxes_A_Fast_Text_Detector_with_a_Single_Deep_Neural_Network.pdf)
 
-
-
-
+<br>
 
 ## Data EDA
 
@@ -101,7 +98,7 @@ text detection 및 text recognition에 관한 배경지식을 얻기위해 여�
 > * Aspect Ratio의 분포
 > * 수식 이미지의 너비 및 높이 간 관계
 > * 사용 빈도가 높은 상위 20개의 token 분포
-> *  level별 분석 결과
+> * level별 분석 결과
 
 
 
@@ -125,11 +122,11 @@ text detection 및 text recognition에 관한 배경지식을 얻기위해 여�
 
 * 사용 빈도가 높은 상위 20개의 token 분포
 
-  수식의 ground truth을 구성하는 전체 token 중 사용 빈도가 높은 상위 20개의 token의 분포를 막대그래프로 표현했습니다. 분석결과 중괄호 기호가 가장 많이 사용되었으며 
+  수식의 ground truth을 구성하는 전체 token 중 사용 빈도가 높은 상위 20개의 token의 분포를 막대그래프로 표현했습니다. 분석결과 중괄호 기호가 가장 많이 사용되었으며 수학적으로 많이 사용되는 기호(ex. 'x', 'y')도 있음을 확인했습니다. 또한 분수를 표현하는 기호(\\frac)이 상위 20개 안에 존재하는 것으로 보아 분수를 인식하는 것이 수식 인식의 정확도를 높일 중요한 token임을 예상할 수 있었습니다.
 
   <img src = "https://user-images.githubusercontent.com/43458619/122532818-ddfed980-d05b-11eb-9a8c-9567385a08af.PNG">
 
-*  level별 분석 결과
+* level별 분석 결과
 
   train dataset의 "level.txt"는 수식의 난이도 정보가 저장되어있는 파일로서 각 칼럼은 (경로,난이도)로 구성되어 있습니다. 각각 1 - 초등, 2 - 중등, 3 - 고등, 4 - 대학, 5 - 대학 이상 으로 구성되어 있습니다. level 별로 주로 사용되는 token의 사용 빈도가 다를 것이고, 이에 따라 sequence의 길이, aspect ratio 등의 분포도 다를 것이라 예상하여 level 별 EDA를 진행했습니다.
 
@@ -189,9 +186,7 @@ EDA를 통해 얻은 결론을 정리하면 아래와 같습니다.
 * 세로로 된 이미지를 인식할 수 있는 방법을 고안해야 함
 * 이미지의 노이즈(noise)를 최대한 줄이는 방법을 고안해야 함
 
-
-
-
+<br>
 
 ## Data Augmentation
 
@@ -221,7 +216,7 @@ rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발�
 
 딥러닝 학습 과정에서 발생할 수 있는 Overfitting 문제를 보완하기 위해 이미지의 각 픽셀 값을 0~1 사이의 값으로 정규화(normalization)시켰습니다.
 
-
+<br>
 
 ## Model
 
@@ -229,7 +224,7 @@ rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발�
 
 [SATRN](https://arxiv.org/abs/1910.04396)은 self-attention mechanism을 활용하여 이미지 상의 텍스트에 있는 글자의 two dimensional spatial dependency를 파악해 학습합니다. 결과적으로 임의적으로 배치된 텍스트를 기존 모델보다 잘 인식하고 irregular text 벤치마크에서 기존의 STR 알고리즘들 보다 평균적으로 5.7pp만큼 앞선다고 알려져있습니다.
 
-<img alt="satrn_overview" src="https://user-images.githubusercontent.com/43458619/122493784-3e255980-d023-11eb-933d-6f8144dfaaf8.png" width="75%">
+<img alt="satrn_overview" src="https://user-images.githubusercontent.com/43458619/122493784-3e255980-d023-11eb-933d-6f8144dfaaf8.png" width="70%">
 
 <center>그림 1. SATRN 구조 개요</center>
 
@@ -241,7 +236,7 @@ rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발�
 
   기존 baseline에 구현된 Fully-connected feed forward를 논문에서 제시한 Convolution feed forward로 교체하고 실험을 진행했습니다.
 
-  <img src = "https://user-images.githubusercontent.com/43458619/122513635-9c633400-d045-11eb-816d-44505608637a.png" width="70%">
+  <img src = "https://user-images.githubusercontent.com/43458619/122513635-9c633400-d045-11eb-816d-44505608637a.png" width="60%">
 
 * **Adaptive 2D positional Encoding(A2DPE)** 
 
@@ -249,7 +244,7 @@ rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발�
 
   아래는 A2DPE를 정의한 수식을 나타냅니다.
 
-  <img src="https://user-images.githubusercontent.com/43458619/122513811-e4825680-d045-11eb-8888-a455b24b1134.png" width="70%">
+  <img src="https://user-images.githubusercontent.com/43458619/122513811-e4825680-d045-11eb-8888-a455b24b1134.png" width="60%">
 
 * **Backbone**
 
@@ -273,13 +268,13 @@ rotation를 적용하는 코드의 예시는 [[discussion-rotate 연산시 발�
 
   Mini SATRN 실험환경에서 Decoder Layer의 수를 추가할 수록 성능이 향상됨을 확인했습니다.
 
-<img src = "https://user-images.githubusercontent.com/43458619/122513936-0a0f6000-d046-11eb-843a-6dd861c8a678.png" width = "80%">
+<img src = "https://user-images.githubusercontent.com/43458619/122513936-0a0f6000-d046-11eb-843a-6dd861c8a678.png" width = "70%">
 
 * Active Function 교체
 
   Encoder의 backbone이 ShallowCNN인 실험환경에서 activation function을 ReLU대신 mish를 사용하여 실험을 진행했습니다.
 
-  <img src = "https://user-images.githubusercontent.com/43458619/122514016-2b704c00-d046-11eb-8994-13d79480df9b.png" width="80%">
+  <img src = "https://user-images.githubusercontent.com/43458619/122514016-2b704c00-d046-11eb-8994-13d79480df9b.png" width="70%">
 
 
 
@@ -310,7 +305,7 @@ Beam search는 Greedy search과 함께 많이 사용되는 휴리스틱 방법�
 
 다양한 augmentation을 적용한 model들을 한번에 load하여 soft voting 방식으로 ensemble하려 시도했습니다. 이때 baseline에는 존재하지 않는 torch.nograd로 memory 를 절약하고자 했습니다.
 
-<img src ="https://user-images.githubusercontent.com/43458619/122493860-5f864580-d023-11eb-8e7b-7be4700adcc7.png" width="70%">
+<img src ="https://user-images.githubusercontent.com/43458619/122493860-5f864580-d023-11eb-8e7b-7be4700adcc7.png" width="60%">
 
 
 
@@ -326,7 +321,7 @@ Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Rob
 
 <img src = "https://user-images.githubusercontent.com/43458619/122493894-6f9e2500-d023-11eb-87d5-de71d001cb89.PNG" width = "60%">
 
-
+<br>
 
 ## Demo
 
@@ -334,8 +329,8 @@ Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Rob
 
 아래의 사진은 링크를 클릭하면 나오는 첫 화면입니다.
 
-<img src = "https://user-images.githubusercontent.com/43458619/122493986-94929800-d023-11eb-94f5-81f8820895d7.PNG" width="70%"> 
+<img src = "https://user-images.githubusercontent.com/43458619/122493986-94929800-d023-11eb-94f5-81f8820895d7.PNG" width="60%"> 
 
 아래의 사진과 같이 하나의 수식 이미지를 업로드한 뒤 도출된 결과를 확인하여 정상적으로 작동함을 확인할 수 있습니다.
 
-<img src = "https://user-images.githubusercontent.com/43458619/122494020-a1af8700-d023-11eb-8ca9-02cca5702337.PNG">
+<img src = "https://user-images.githubusercontent.com/43458619/122494020-a1af8700-d023-11eb-8ca9-02cca5702337.PNG" width="60%>
