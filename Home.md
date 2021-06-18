@@ -333,4 +333,4 @@ Robust Scanner는 [RobustScanner: Dynamically Enhancing Positional Clues for Rob
 
 아래의 사진과 같이 하나의 수식 이미지를 업로드한 뒤 도출된 결과를 확인하여 정상적으로 작동함을 확인할 수 있습니다.
 
-<img src = "https://user-images.githubusercontent.com/43458619/122494020-a1af8700-d023-11eb-8ca9-02cca5702337.PNG" width="60%>
+<img src = "https://user-images.githubusercontent.com/43458619/122494020-a1af8700-d023-11eb-8ca9-02cca5702337.PNG" width="60%">
