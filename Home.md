@@ -219,7 +219,7 @@ def rotate_img(self, img):
 
   Mini SATRN 실험환경에서 Decoder Layer의 수를 추가할 수록 성능이 향상됨을 확인했습니다.
 
-<img src = "https://user-images.githubusercontent.com/43458619/122513936-0a0f6000-d046-11eb-843a-6dd861c8a678.png", width = "80%">
+<img src = "https://user-images.githubusercontent.com/43458619/122513936-0a0f6000-d046-11eb-843a-6dd861c8a678.png" width = "80%">
 
 * Active Function 교체
 
